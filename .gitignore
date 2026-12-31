@@ -7,3 +7,7 @@ Thumbs.db
 .env.*
 !.env.example
 *.log
+node_modules/
+.next/
+supabase/.temp/
+Daily notes/
