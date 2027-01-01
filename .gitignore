@@ -11,3 +11,5 @@ node_modules/
 .next/
 supabase/.temp/
 Daily notes/
+next-env.d.ts
+*.tsbuildinfo
