@@ -11,7 +11,7 @@ export const draftSceneSchema = z.object({
 export type DraftScene = z.infer<typeof draftSceneSchema>;
 
 export const draftSchema = z.object({
-  based_on_version: z.number().nullable(), // null on the first save
+  based_on_version: z.number().int().positive().nullable(), // null on the first save
   scenes: z.array(draftSceneSchema), // in script order
 });
 export type Draft = z.infer<typeof draftSchema>;
@@ -20,7 +20,7 @@ export type Draft = z.infer<typeof draftSchema>;
 export const formatPartSchema = z.strictObject({
   part: z.string(),
   job: z.string(),
-  max_words: z.number().positive().optional(), // left out when the part has no limit of its own
+  max_words: z.number().int().positive().optional(), // left out when the part has no limit of its own
 });
 export type FormatPart = z.infer<typeof formatPartSchema>;
 
@@ -34,7 +34,7 @@ export const formatSchema = z.strictObject({
 export type Format = z.infer<typeof formatSchema>;
 
 export const rubricSchema = z.strictObject({
-  word_limit: z.number().positive(), // must be more than 0
+  word_limit: z.number().int().positive(), // must be a whole number, more than 0
   banned: z.array(z.string()),
 });
 export type Rubric = z.infer<typeof rubricSchema>;
